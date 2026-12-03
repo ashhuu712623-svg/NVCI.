@@ -1,212 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NVCI | Ek Kadam Seva Ka</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  color: #222;
-  background: #fff;
-}
-
-header {
-  background: white;
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #eee;
-}
-
-header h2 {
-  color: #138808;
-  font-size: 28px;
-}
-
-nav a {
-  color: #333;
-  text-decoration: none;
-  margin-left: 15px;
-}
-
-.hero {
-  text-align: center;
-  padding: 80px 20px;
-  background: linear-gradient(135deg, #fff8ee, #f0fff3);
-  border-bottom: 4px solid #138808;
-}
-
-.hero h1 {
-  font-size: 42px;
-  margin: 20px 0;
-}
-
-.hero h1 span {
-  color: #138808;
-}
-
-.hero p {
-  max-width: 600px;
-  margin: auto;
-  color: #555;
-  line-height: 1.8;
-}
-
-.btn {
-  display: inline-block;
-  margin: 25px 8px 0;
-  padding: 12px 25px;
-  background: #138808;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
-}
-
-section {
-  padding: 55px 7%;
-}
-
-h2 {
-  margin-bottom: 20px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  padding: 25px;
-  border: 1px solid #eee;
-  border-radius: 12px;
-  line-height: 1.7;
-}
-
-.card h3 {
-  color: #138808;
-  margin-bottom: 10px;
-}
-
-#join {
-  text-align: center;
-  background: #f3faf3;
-}
-
-footer {
-  background: #15251a;
-  color: white;
-  text-align: center;
-  padding: 30px;
-}
-
-@media (max-width: 600px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  nav a {
-    margin: 5px;
-    font-size: 13px;
-  }
-
-  .hero h1 {
-    font-size: 32px;
-  }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087443">
+  <title>NVCI — Non-Political Volunteer Community Initiative</title>
+  <meta name="description" content="NVCI brings people together through volunteering, public awareness and community development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#087443;--deep:#075b36;--mint:#e9f7ef;--ink:#14251c;--muted:#63736a;--line:#dce9e0;--white:#fff;--gold:#d8b45a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#fbfdfb}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+    .top{background:var(--deep);color:#eaf8ef;font-size:13px;padding:9px 0}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope;font-weight:800;font-size:19px}.logo{height:43px;width:43px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 5px 15px #08744330}.brand small{display:block;font:500 10px "DM Sans";letter-spacing:.08em;color:var(--muted)}.links{display:flex;align-items:center;gap:23px;font-size:14px;font-weight:600}.links a:hover{color:var(--green)}.nav-actions{display:flex;align-items:center;gap:9px}.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--green);color:white}.primary:hover{background:var(--deep)}.outline{border:1px solid var(--line);background:white;color:var(--green)}.menu{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px}
+    .hero{padding:78px 0 68px;background:radial-gradient(circle at 85% 15%,#d7f2e1 0,transparent 32%),linear-gradient(120deg,#f2fbf5,#fff 58%)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font:800 clamp(38px,5vw,62px)/1.08 Manrope;margin:16px 0}.hero h1 span{color:var(--green)}.hero p{font-size:17px;line-height:1.75;color:var(--muted);max-width:590px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero-note{font-size:12px;color:var(--muted);margin-top:20px}.hero-art{min-height:360px;border-radius:28px;background:linear-gradient(145deg,#0a7444,#064b30);padding:26px;color:white;position:relative;overflow:hidden;box-shadow:0 25px 55px #075b3630}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:300px;height:300px;right:-100px;top:-90px}.hero-art:after{width:210px;height:210px;right:-55px;top:-45px}.art-label{font-size:12px;letter-spacing:.15em;color:#c8efda}.art-title{font:800 34px Manrope;margin-top:65px;max-width:300px}.art-bottom{position:absolute;bottom:25px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:end}.art-bottom strong{font-size:14px}.art-seal{width:75px;height:75px;border:1px solid #ffffff88;border-radius:50%;display:grid;place-items:center;font-size:24px}
+    section{padding:72px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 36px}.section-head h2{font:800 34px Manrope;margin:10px 0}.section-head p{color:var(--muted);line-height:1.7}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:0 8px 28px #153d2410}.card-icon{height:46px;width:46px;border-radius:13px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:22px}.card h3{font:700 19px Manrope;margin:18px 0 8px}.card p{color:var(--muted);line-height:1.7;font-size:14px;margin:0}.about{background:#f1f8f3}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about-panel{background:white;border:1px solid var(--line);padding:30px;border-radius:20px}.about-panel h3{font:800 25px Manrope;margin:0 0 12px}.about-panel p{color:var(--muted);line-height:1.8}.check{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}.check:last-child{border:0}.check span{color:var(--green);margin-right:8px}
+    .join{background:linear-gradient(120deg,#075b36,#087443);color:white}.join .section-head p{color:#d4eadd}.join-box{max-width:760px;margin:auto;background:white;color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 20px 60px #00351c40}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d8e4dc;border-radius:9px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #08744315}.field small{color:var(--muted);font-size:11px}.form-msg{margin-top:14px;font-size:13px;line-height:1.5}.notice{font-size:12px;color:var(--muted);line-height:1.6;margin:15px 0}.admin{background:#f5faf6}.admin-box{max-width:520px;margin:auto;background:white;border:1px solid var(--line);border-radius:18px;padding:25px}.admin-box h3{font:800 22px Manrope;margin-top:0}.admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.application{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;font-size:13px}.application button{margin:8px 5px 0 0}.status{font-weight:800;color:var(--green)}footer{background:#082f1e;color:#d9eee1;padding:38px 0}footer .foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}footer p{font-size:13px;color:#a9c8b5;line-height:1.7;max-width:460px}.tiny{font-size:11px;color:#a9c8b5;margin-top:22px}
+    .hidden{display:none!important}.lang-hi{display:none}body.hi .lang-en{display:none}body.hi .lang-hi{display:initial}
+    @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{min-height:300px}.cards{grid-template-columns:1fr 1fr}.hero-grid{gap:30px}}
+    @media(max-width:560px){.cards,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav-actions .outline{display:none}.brand{font-size:16px}.logo{height:38px;width:38px}.hero h1{font-size:39px}.section-head h2{font-size:28px}.join-box{padding:18px}}
+  </style>
 </head>
-
 <body>
-
-<header>
-  <h2>NVCI</h2>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#activities">Activities</a>
-    <a href="#join">Join Us</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <p>EK KADAM SEVA KA, EK KADAM DESH KA</p>
-
-  <h1>Aao milkar<br><span>samaj badlein.</span></h1>
-
-  <p>
-    NVCI ek non-political volunteer community initiative hai.
-    Hamara uddeshya samaj seva, public problems aur youth
-    participation ke madhyam se ek behtar samaj banana hai.
-  </p>
-
-  <a href="#join" class="btn">Join NVCI</a>
-  <a href="#activities" class="btn">Our Activities</a>
-</section>
-
-<section id="about">
-  <h2>About NVCI | NVCI ke baare mein</h2>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Samaj Seva</h3>
-      Zaruratmand logon ki madad aur ground-level par samaj ke liye kaam karna.
-    </div>
-
-    <div class="card">
-      <h3>Community Development</h3>
-      Gaon aur local communities ki problems ko samajhna aur milkar solutions par kaam karna.
-    </div>
-
-    <div class="card">
-      <h3>Youth Participation</h3>
-      Yuvaon ko samaj seva, sports aur positive activities se jodna.
-    </div>
-  </div>
-</section>
-
-<section id="activities">
-  <h2>Our Activities | Hamari Activities</h2>
-
-  <div class="cards">
-    <div class="card">
-      <h3>Community Service</h3>
-      Cleanliness drives aur community service activities.
-    </div>
-
-    <div class="card">
-      <h3>Youth Sports</h3>
-      Youth sports, cricket tournaments aur community events.
-    </div>
-
-    <div class="card">
-      <h3>Public Awareness</h3>
-      Public awareness campaigns aur important social information.
-    </div>
-  </div>
-</section>
-
-<section id="join">
-  <h2>Become a Volunteer</h2>
-  <p>NVCI community ka hissa banein aur samaj ke liye kaam karein.</p>
-  <a href="mailto:nvci@example.com" class="btn">Contact NVCI</a>
-</section>
-
-<footer>
-  <h3>NVCI</h3>
-  <p>Ek Kadam Seva Ka, Ek Kadam Desh Ka</p>
-  <p>© 2026 NVCI. All rights reserved.</p>
-</footer>
-
-</body>
-  </html>
+  <div class="top"><div class="wrap"><span class="lang-en">A non-political community initiative for service and development</span><span class="lang-hi">सेवा और सामुदायिक विकास के लिए एक गैर-राजनीतिक पहल</span><span>NVCI • Community • Service</span></div></div>
+  <header><nav class="wrap">
+    <a class="brand" href="#"><span class="logo">N</span><span>NVCI<small>NON-POLITICAL VOLUNTEER COMMUNITY INITIATIVE</small></span></a>
+    <div class="links" id="navLinks"><a href="#home"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a><a href="#about"><span class="lang-en">About</span><span class="lang-hi">हमारे बारे में</span></a><a href="#work"><span class="lang-en">Our Work</span><span class="lang-hi">हमारे कार्य</span></a><a href="#join"><span class="lang-en">Join Us</span><span class="lang-hi">जुड़ें</span></a><a href="#admin"><span class="lang-en">Admin</span><span class="lang-hi">एडमिन</span></a></div>
+    <div class="nav-actions"><button class="btn outline" id="langBtn" type="button">हिन्दी</button><a class="btn primary" href="#join"><span class="lang-en">Become a Volunteer</span><span class="lang-hi">स्वयंसेवक बनें</span></a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+  </nav></header>
+  <main>
+    <section class="hero" id="home"><div class="wrap hero-grid">
+      <div><div class="eyebrow">Together for a better community</div><h1><span class="lang-en">Small actions.<br><span>Meaningful change.</span></span><span class="lang-hi">छोटे प्रयास।<br><span>बड़ा बदलाव।</span></span></h1>
+      <p><span class="lang-en">NVCI brings people together to support social service, youth participation, public awareness and community development.</span><span class="lang-hi">NVCI सामाजिक सेवा, युवाओं की भागीदारी, जन-जागरूकता और सामुदायिक विकास के लिए लोगों को एक साथ जोड़ता है।</span></p>
+      <div class="hero-buttons"><a class="btn primary" href="#join"><span class="lang-en">Join NVCI →</span><span class="lang-hi">NVCI से जुड़ें →</span></a><a class="btn outline" href="#about"><span class="lang-en">Explore our mission</span><span class="lang-hi">हमारा उद्देश्य जानें</span></a></div><div class="hero-note">Non-political • Volunteer-led • Community-focused</div></div>
+      <div class="hero-art"><div class="art-label">NVCI / COMMUNITY INITIATIVE</div><div class="art-title"><span class="lang-en">A stronger community starts with us.</span><span class="lang-hi">मजबूत समुदाय की शुरुआत हमसे होती है।</span></div><div class="art-bottom"><strong> सेवा • सहयोग • जागरूकता</strong><div class="art-seal">✳</div></div></div>
+    </div></section>
+    <section id="work"><div class="wrap"><div class="section-head"><div class="eyebrow">What we stand for</div><h2><span class="lang-en">Our areas of focus</span><span class="lang-hi">हमारे प्रमुख कार्यक्षेत्र</span></h2><p><span class="lang-en">Creating opportunities for people to contribute positively to their neighbourhoods.</span><span class="lang-hi">लोगों को अपने आसपास सकारात्मक योगदान देने के अवसर प्रदान करना।</span></p></div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">♡</div><h3><span class="lang-en">Social Service</span><span class="lang-hi">सामाजिक सेवा</span></h3><p><span class="lang-en">Encouraging community support, compassion and responsible volunteering.</span><span class="lang-hi">सामुदायिक सहयोग, संवेदनशीलता और जिम्मेदार स्वयंसेवा को बढ़ावा देना।</span></p></article>
+        <article class="card"><div class="card-icon">◎</div><h3><span class="lang-en">Public Awareness</span><span class="lang-hi">जन-जागरूकता</span></h3><p><span class="lang-en">Sharing useful information and supporting awareness activities.</span><span class="lang-hi">उपयोगी जानकारी साझा करना और जागरूकता गतिविधियों में सहयोग करना।</span></p></article>
+        <article class="card"><div class="card-icon">✦</div><h3><span class="lang-en">Youth Participation</span><span class="lang-hi">युवा भागीदारी</span></h3><p><span class="lang-en">Helping young people take part in constructive community initiatives.</span><span class="lang-hi">युवाओं को रचनात्मक सामुदायिक पहलों में भाग लेने के लिए प्रोत्साहित करना।</span></p></article>
+      </div></div></section>
+    <section class="about" id="about"><div class="wrap about-grid"><div><div class="eyebrow">Who we are</div><h2 style="font:800 34px Manrope"><span class="lang-en">About NVCI</span><span class="lang-hi">NVCI के बारे में</span></h2><p style="color:var(--muted);line-height:1.85"><span class="lang-en">NVCI (Non-Political Volunteer Community Initiative) is a community-focused initiative dedicated to social service, youth participation, public awareness and community development. We believe meaningful progress begins when people work together with care and responsibility.</span><span class="lang-hi">NVCI (Non-Political Volunteer Community Initiative) एक समुदाय-केंद्रित पहल है, जो सामाजिक सेवा, युवा भागीदारी, जन-जागरूकता और सामुदायिक विकास के लिए समर्पित है। हमारा मानना है कि सार्थक प्रगति तब शुरू होती है जब लोग जिम्मेदारी और सहयोग के साथ मिलकर काम करते हैं।</span></p><a class="btn primary" href="#join"><span class="lang-en">Be part of the initiative</span><span class="lang-hi">इस पहल का हिस्सा बनें</span></a></div>
+      <div class="about-panel"><h3><span class="lang-en">Our guiding values</span><span class="lang-hi">हमारे मूल मूल्य</span></h3><div class="check"><span>✓</span><span class="lang-en">Service before recognition</span><span class="lang-hi">पहचान से पहले सेवा</span></div><div class="check"><span>✓</span><span class="lang-en">Respect and inclusion</span><span class="lang-hi">सम्मान और समावेश</span></div><div class="check"><span>✓</span><span class="lang-en">Transparency and responsibility</span><span class="lang-hi">पारदर्शिता और जिम्मेदारी</span></div><div class="check"><span>✓</span><span class="lang-en">Non-political community work</span><span class="lang-hi">गैर-राजनीतिक सामुदायिक कार्य</span></div></div></div></section>
+    <section class="join" id="join"><div class="wrap"><div class="section-head"><div class="eyebrow" style="color:#c7f0d7">Get involved</div><h2><span class="lang-en">Join the NVCI community</span><span class="lang-hi">NVCI समुदाय से जुड़ें</span></h2><p><span class="lang-en">Submit your interest. An authorised NVCI administrator must review and approve applications before membership is confirmed.</span><span class="lang-hi">अपनी रुचि दर्ज करें। सदस्यता की पुष्टि से पहले अधिकृत NVCI एडमिन आवेदन की समीक्षा और स्वीकृति करेगा।</span></p></div>
+      <div class="join-box"><form id="joinForm"><div class="form-grid">
+        <div class="field"><label for="fullName"><span class="lang-en">Full name *</span><span class="lang-hi">पूरा नाम *</span></label><input id="fullName" required maxlength="80" autocomplete="name"></div>
+        <div class="field"><label for="fatherName"><span class="lang-en">Father's / Guardian's name *</span><span class="lang-hi">पिता / अभिभावक का नाम *</span></label><input id="fatherName" required maxlength="80"></div>
+        <div class="field"><label for="phone"><span class="lang-en">Mobile number *</span><span class="lang-hi">मोबाइल नंबर *</span></label><input id="phone" type="tel" required inputmode="numeric" pattern="[0-9+ -]{10,16}" maxlength="16"></div>
+        <div class="field"><label for="email"><span class="lang-en">Email (optional)</span><span class="lang-hi">ईमेल (वैकल्पिक)</span></label><input id="email" type="email" maxlength="120"></div>
+        <div class="field"><label for="district"><span class="lang-en">District *</span><span class="lang-hi">जिला *</span></label><input id="district" required maxlength="80"></div>
+        <div class="field"><label for="category"><span class="lang-en">Volunteer interest *</span><span class="lang-hi">स्वयंसेवा क्षेत्र *</span></label><select id="category" required><option value="">Select / चुनें</option><option>Community service / सामुदायिक सेवा</option><option>Public awareness / जन-जागरूकता</option><option>Event volunteering / कार्यक्रम सहयोग</option><option>Youth participation / युवा भागीदारी</option></select></div>
+        <div class="field full"><label for="address"><span class="lang-en">Area / city (do not enter house number)</span><span class="lang-hi">क्षेत्र / शहर (मकान नंबर न लिखें)</span></label><input id="address" maxlength="120"></div>
+        <div class="field full"><label for="photo"><span class="lang-en">Profile photo (optional)</span><span class="lang-hi">प्रोफाइल फोटो (वैकल्पिक)</span></label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WEBP. Maximum 2 MB.</small></div>
+        <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input id="consent" type="checkbox" required style="width:auto;margin-top:3px"><span class="lang-en">I confirm that the details are accurate and agree that NVCI may contact me about this application.</span><span class="lang-hi">मैं पुष्टि करता/करती हूं कि जानकारी सही है और इस आवेदन के संबंध में NVCI मुझसे संपर्क कर सकता है।</span></label></div>
+      </div><p class="notice">Your application will remain pending until reviewed by an authorised administrator. Do not submit Aadhaar, bank details, passwords or other sensitive documents here.</p><button class="btn primary" id="submitBtn" type="submit" style="width:100%"><span class="lang-en">Submit application</span><span class="lang-hi">आवेदन जमा करें</span></button><div class="form-msg" id="joinMessage" role="status"></div></form></div>
+    </div></section>
+    <section class="admin" id="admin"><div class="wrap"><div class="section-head"><div class="eyebrow">Restricted access</div><h2><span class="lang-en">NVCI Admin Portal</span><span class="lang-hi">NVCI एडमिन पोर्टल</span></h2><p><span class="lang-en">For authorised administrators only. Create admin accounts through Supabase; public sign-up is disabled.</span><span class="lang-hi">केवल अधिकृत एडमिन के लिए। एडमिन अकाउंट Supabase में बनाएं; सार्वजनिक साइन-अप बंद है।</span></p></div>
+      <div class="admin-box"><h3>Administrator login</h3><form id="loginForm"><div class="field"><label>Email</label><input id="adminEmail" type="email" required autocomplete="username"></div><div class="field" style="margin-top:13px"><label>Password</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><button class="btn primary" style="width:100%;margin-top:16px" type="submit">Secure login</button></form><div class="form-msg" id="loginMessage" role="status"></div><div id="adminPanel" class="hidden"><div class="admin-tools"><button class="btn outline" id="refreshBtn" type="button">Refresh applications</button><button class="btn outline" id="logoutBtn" type="button">Log out</button></div><div id="applications"></div></div></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><div class="foot"><div><div class="brand" style="color:white"><span class="logo" style="background:#fff;color:var(--green)">N</span><span>NVCI<small style="color:#b8d8c5">COMMUNITY INITIATIVE</small></span></div><p><span class="lang-en">Working together for social service, youth participation, public awareness and community development.</span><span class="lang-hi">सामाजिक सेवा, युवा भागीदारी, जन-जागरूकता और सामुदायिक विकास के लिए मिलकर काम करना।</span></p></div><div><strong>Contact</strong><p>Replace this text with an official NVCI email and contact details before launch.</p></div></div><div class="tiny">© <span id="year"></span> NVCI. Use of this website does not itself confirm membership or official status.</div></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // SETUP: paste your Supabase Project URL and anon/publishable key below.
+    // Never put a service_role/secret key in this file.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+    const BUCKET = "member-photos";
+    const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+    const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const $ = id => document.getElementById(id);
+    $("year").textContent = new Date().getFullYear();
+    $("langBtn").addEventListener("click",()=>{document.body.classList.toggle("hi");$("langBtn").textContent=document.body.classList.contains("hi")?"English":"हिन्दी"});
+    $("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+    document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>$("navLinks").classList.remove("open")));
+    function setupMessage(el,msg,ok=false){el.textContent=msg;el.style.color=ok?"#087443":"#b42318"}
+    function requireConfig(el){if(!db){setupMessage(el,"Website setup pending: add your Supabase Project URL and anon/publishable key in index.html, then run the SQL setup file.",false);return false}return true}
+    $("joinForm").addEventListener("submit",async e=>{
+      e.preventDefault();const msg=$("joinMessage");if(!requireConfig(msg))return;
+      const file=$("photo").files[0];if(file&&(file.size>2*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type))){setupMessage(msg,"Photo must be JPG, PNG or WEBP and no larger than 2 MB.");return}
+      $("submitBtn").disabled=true;setupMessage(msg,"Submitting your application…");
+      try{
+        const applicationId=crypto.randomUUID();let photoPath=null;
+        if(file){photoPath=applicationId+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from(BUCKET).upload(photoPath,file,{upsert:false,contentType:file.type});if(up.error)throw up.error}
+        const payload={id:applicationId,full_name:$("fullName").value.trim(),guardian_name:$("fatherName").value.trim(),phone:$("phone").value.trim(),email:$("email").value.trim()||null,district:$("district").value.trim(),interest:$("category").value,area:$("address").value.trim()||null,photo_path:photoPath,status:"pending"};
+        const {error}=await db.from("applications").insert(payload);if(error)throw error;
+        $("joinForm").reset();setupMessage(msg,"Application received. Your application is pending administrator review. This is not yet a membership confirmation.",true);
+      }catch(err){console.error(err);setupMessage(msg,"Could not submit. Please check your connection or contact the NVCI administrator.")}
+      finally{$("submitBtn").disabled=false}
+    });
+    async function loadApplications(){
+      const target=$("applications");target.innerHTML="Loading…";
+      const {data,error}=await db.from("applications").select("id,full_name,guardian_name,phone,email,district,interest,area,status,created_at").order("created_at",{ascending:false}).limit(100);
+      if(error){target.textContent="Could not load applications. Check administrator permissions.";return}
+      target.innerHTML="";
+      if(!data.length){target.textContent="No applications yet.";return}
+      data.forEach(app=>{
+        const item=document.createElement("div");item.className="application";
+        const heading=document.createElement("strong");heading.textContent=app.full_name+" — "+app.status.toUpperCase();item.appendChild(heading);
+        const details=document.createElement("p");details.textContent=[app.guardian_name,app.phone,app.email,app.district,app.interest,app.area].filter(Boolean).join(" • ");item.appendChild(details);
+        if(app.status==="pending"){const approve=document.createElement("button");approve.className="btn primary";approve.textContent="Approve";approve.onclick=()=>approveApplication(app.id);item.appendChild(approve);const reject=document.createElement("button");reject.className="btn outline";reject.textContent="Reject";reject.onclick=()=>rejectApplication(app.id);item.appendChild(reject)}
+        if(app.status==="approved"&&app.member_id){const id=document.createElement("p");id.className="status";id.textContent="Member ID: "+app.member_id;item.appendChild(id)}
+        target.appendChild(item);
+      });
+    }
+    async function approveApplication(id){const {data,error}=await db.rpc("approve_nvci_application",{application_id:id});if(error){alert("Approval failed. Check SQL function and admin permissions.");return}await loadApplications()}
+    async function rejectApplication(id){if(!confirm("Reject this application?"))return;const {error}=await db.from("applications").update({status:"rejected"}).eq("id",id);if(error){alert("Could not update application.");return}await loadApplications()}
+    $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("loginMessage");if(!requireConfig(msg))return;const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value,password:$("adminPassword").value});if(error){setupMessage(msg,"Login failed. Check your credentials.");return}const {data:role}=await db.from("admin_users").select("user_id").eq("user_id",(await db.auth.getUser()).data.user.id).maybeSingle();if(!role){await db.auth.signOut();setupMessage(msg,"This account is not authorised as an NVCI administrator.");return}$("adminPanel").classList.remove("hidden");$("loginForm").classList.add("hidden");setupMessage(msg,"Signed in securely.",true);await loadApplications()});
+    $("refreshBtn").addEventListener("click",loadApplications);
+    $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("adminPanel").classList.add("hidden");$("loginForm").classList.remove("hidden");$("applications").innerHTML=""});
+  </script>
+</body></html>
