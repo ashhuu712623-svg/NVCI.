@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NVCI | Ek Kadam Seva Ka</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+header {
+  background: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+header h2 {
+  color: #138808;
+  font-size: 28px;
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  margin-left: 15px;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #fff8ee, #f0fff3);
+  border-bottom: 4px solid #138808;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #138808;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: auto;
+  color: #555;
+  line-height: 1.8;
+}
+
+.btn {
+  display: inline-block;
+  margin: 25px 8px 0;
+  padding: 12px 25px;
+  background: #138808;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+section {
+  padding: 55px 7%;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 25px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+
+.card h3 {
+  color: #138808;
+  margin-bottom: 10px;
+}
+
+#join {
+  text-align: center;
+  background: #f3faf3;
+}
+
+footer {
+  background: #15251a;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 5px;
+    font-size: 13px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>NVCI</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#activities">Activities</a>
+    <a href="#join">Join Us</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <p>EK KADAM SEVA KA, EK KADAM DESH KA</p>
+
+  <h1>Aao milkar<br><span>samaj badlein.</span></h1>
+
+  <p>
+    NVCI ek non-political volunteer community initiative hai.
+    Hamara uddeshya samaj seva, public problems aur youth
+    participation ke madhyam se ek behtar samaj banana hai.
+  </p>
+
+  <a href="#join" class="btn">Join NVCI</a>
+  <a href="#activities" class="btn">Our Activities</a>
+</section>
+
+<section id="about">
+  <h2>About NVCI | NVCI ke baare mein</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Samaj Seva</h3>
+      Zaruratmand logon ki madad aur ground-level par samaj ke liye kaam karna.
+    </div>
+
+    <div class="card">
+      <h3>Community Development</h3>
+      Gaon aur local communities ki problems ko samajhna aur milkar solutions par kaam karna.
+    </div>
+
+    <div class="card">
+      <h3>Youth Participation</h3>
+      Yuvaon ko samaj seva, sports aur positive activities se jodna.
+    </div>
+  </div>
+</section>
+
+<section id="activities">
+  <h2>Our Activities | Hamari Activities</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Community Service</h3>
+      Cleanliness drives aur community service activities.
+    </div>
+
+    <div class="card">
+      <h3>Youth Sports</h3>
+      Youth sports, cricket tournaments aur community events.
+    </div>
+
+    <div class="card">
+      <h3>Public Awareness</h3>
+      Public awareness campaigns aur important social information.
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <h2>Become a Volunteer</h2>
+  <p>NVCI community ka hissa banein aur samaj ke liye kaam karein.</p>
+  <a href="mailto:nvci@example.com" class="btn">Contact NVCI</a>
+</section>
+
+<footer>
+  <h3>NVCI</h3>
+  <p>Ek Kadam Seva Ka, Ek Kadam Desh Ka</p>
+  <p>© 2026 NVCI. All rights reserved.</p>
+</footer>
+
+</body>
+  </html>
