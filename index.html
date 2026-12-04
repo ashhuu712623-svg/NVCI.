@@ -98,7 +98,12 @@
     });
     async function loadApplications(){
       const target=$("applications");target.innerHTML="Loading…";
-      const {data,error}=await db.from("applications").select("id,full_name,guardian_name,phone,email,district,interest,area,status,created_at").order("created_at",{ascending:false}).limit(100);
+      
+const {data,error}=await db.from("applications")
+  .select("id,full_name,guardian_name,phone,email,district,interest,area,status,member_id,photo_path,created_at,approved_at,verification_status")
+  .order("created_at",{ascending:false})
+  .limit(100);
+
       if(error){target.textContent="Could not load applications. Check administrator permissions.";return}
       target.innerHTML="";
       if(!data.length){target.textContent="No applications yet.";return}
