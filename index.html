@@ -111,7 +111,23 @@
         target.appendChild(item);
       });
     }
-    async function approveApplication(id){const {data,error}=await db.rpc("approve_nvci_application",{application_id:id});if(error){alert("Approval failed. Check SQL function and admin permissions.");return}await loadApplications()}
+    
+async function approveApplication(id) {
+  const { data, error } = await db.rpc(
+    "approve_nvci_application",
+    { application_id: id }
+  );
+
+  if (error) {
+    alert("Approval Error: " + error.message);
+    console.error("Approval error:", error);
+    return;
+  }
+
+  alert("Application approved! Member ID: " + data[0].member_id);
+  await loadApplications();
+}
+
     async function rejectApplication(id){if(!confirm("Reject this application?"))return;const {error}=await db.from("applications").update({status:"rejected"}).eq("id",id);if(error){alert("Could not update application.");return}await loadApplications()}
     
 $("loginForm").addEventListener("submit",async e=>{
