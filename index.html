@@ -114,6 +114,25 @@
     async function approveApplication(id){const {data,error}=await db.rpc("approve_nvci_application",{application_id:id});if(error){alert("Approval failed. Check SQL function and admin permissions.");return}await loadApplications()}
     async function rejectApplication(id){if(!confirm("Reject this application?"))return;const {error}=await db.from("applications").update({status:"rejected"}).eq("id",id);if(error){alert("Could not update application.");return}await loadApplications()}
     $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("loginMessage");if(!requireConfig(msg))return;const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value,password:$("adminPassword").value});if(error){setupMessage(msg,"Login failed. Check your credentials.");return}const {data:role}=await db.from("admin_users").select("user_id").eq("user_id",(await db.auth.getUser()).data.user.id).maybeSingle();if(!role){await db.auth.signOut();setupMessage(msg,"This account is not authorised as an NVCI administrator.");return}$("adminPanel").classList.remove("hidden");$("loginForm").classList.add("hidden");setupMessage(msg,"Signed in securely.",true);await loadApplications()});
+   $("forgotPassword").addEventListener("click",async()=>{
+  const email=$("adminEmail").value.trim();
+
+  if(!email){
+    setupMessage($("loginMessage"),"Enter your admin email first.");
+    return;
+  }
+
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+    redirectTo:"https://ashhuu712623-svg.github.io/NVCI./reset-password.html"
+  });
+
+  if(error){
+    setupMessage($("loginMessage"),error.message);
+    return;
+  }
+
+  setupMessage($("loginMessage"),"Reset email sent. Check your inbox.",true);
+});
     $("refreshBtn").addEventListener("click",loadApplications);
     $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("adminPanel").classList.add("hidden");$("loginForm").classList.remove("hidden");$("applications").innerHTML=""});
   </script>
