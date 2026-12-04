@@ -115,6 +115,7 @@
     async function rejectApplication(id){if(!confirm("Reject this application?"))return;const {error}=await db.from("applications").update({status:"rejected"}).eq("id",id);if(error){alert("Could not update application.");return}await loadApplications()}
     $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("loginMessage");if(!requireConfig(msg))return;const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value,password:$("adminPassword").value});if(error){setupMessage(msg,"Login failed. Check your credentials.");return}const {data:role}=await db.from("admin_users").select("user_id").eq("user_id",(await db.auth.getUser()).data.user.id).maybeSingle();if(!role){await db.auth.signOut();setupMessage(msg,"This account is not authorised as an NVCI administrator.");return}$("adminPanel").classList.remove("hidden");$("loginForm").classList.add("hidden");setupMessage(msg,"Signed in securely.",true);await loadApplications()});
    $("forgotPassword").addEventListener("click",async()=>{
+     alert("Forgot Password button working");
   const email=$("adminEmail").value.trim();
 
   if(!email){
