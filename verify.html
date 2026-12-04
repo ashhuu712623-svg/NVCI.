@@ -28,47 +28,62 @@ p{line-height:1.6}
 </main>
 <script>
 const SUPABASE_URL="https://jqynpxsekpucorxpranr.supabase.co";
+const SUPABASE_KEY="sb_publishable_Rrp3_Kf270Aq42ad2QQt3Q_Ts6R-Nga";
+
 const params=new URLSearchParams(location.search);
 const memberId=params.get("id");
 const result=document.getElementById("result");
 
 async function verify(){
   if(!memberId){
-    result.innerHTML='<p class="status error">Invalid verification link.</p>';
+    result.textContent="Invalid verification link.";
     return;
   }
 
   try{
     const response=await fetch(
-      SUPABASE_URL+"/rest/v1/applications?member_id=eq."+encodeURIComponent(memberId)+"&status=eq.approved&select=member_id,full_name,approved_at",
-      {headers:{"Accept":"application/json"}}
+      SUPABASE_URL+"/rest/v1/rpc/verify_nvci_member",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_KEY,
+          "Authorization":"Bearer "+SUPABASE_KEY
+        },
+        body:JSON.stringify({
+          p_member_id:memberId
+        })
+      }
     );
 
-    if(!response.ok) throw new Error("Verification unavailable");
+    if(!response.ok) throw new Error("Verification failed");
 
     const data=await response.json();
 
     if(!data.length){
-      result.innerHTML='<p class="status error">Membership not found or not approved.</p>';
+      result.textContent="Membership not found or not approved.";
       return;
     }
 
     const member=data[0];
-    const name=document.createElement("p");
-    name.textContent="Name: "+member.full_name;
-
-    const id=document.createElement("p");
-    id.textContent="Member ID: "+member.member_id;
 
     const status=document.createElement("p");
     status.className="status";
     status.textContent="✓ VERIFIED ACTIVE MEMBER";
 
+    const name=document.createElement("p");
+    name.textContent="Name: "+member.member_name;
+
+    const id=document.createElement("p");
+    id.textContent="Member ID: "+member.member_code;
+
     result.replaceChildren(status,name,id);
+
   }catch(error){
-    result.innerHTML='<p class="status error">Verification unavailable. Please try again later.</p>';
+    result.textContent="Verification unavailable. Please try again later.";
   }
 }
+
 verify();
 </script>
 </body>
