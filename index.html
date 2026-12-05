@@ -96,8 +96,224 @@
       }catch(err){console.error(err);setupMessage(msg,"Could not submit. Please check your connection or contact the NVCI administrator.")}
       finally{$("submitBtn").disabled=false}
     });
-    async function loadApplications(){
-      const target=$("applications");target.innerHTML="Loading…";
+    
+async function generateMemberCard(app) {
+  const cardWindow = window.open("", "_blank");
+
+  if (!cardWindow) {
+    alert("Please allow pop-ups to generate the ID card.");
+    return;
+  }
+
+  let photoUrl = "";
+
+  if (app.photo_path) {
+    const { data, error } = await db.storage
+      .from(BUCKET)
+      .createSignedUrl(app.photo_path, 300);
+
+    if (!error && data) photoUrl = data.signedUrl;
+  }
+
+  const safe = value => String(value || "")
+    .replace(/[&<>"']/g, ch => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[ch]);
+
+  const photo = photoUrl
+    ? `<img src="${safe(photoUrl)}" class="photo">`
+    : `<div class="photo placeholder">NVCI</div>`;
+
+  const date = app.approved_at
+    ? new Date(app.approved_at).toLocaleDateString("en-IN")
+    : new Date().toLocaleDateString("en-IN");
+
+  cardWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>NVCI Member ID Card</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #eef5ef;
+          padding: 20px;
+          text-align: center;
+        }
+        .card {
+          width: 340px;
+          max-width: 100%;
+          margin: 20px auto;
+          background: white;
+          border: 2px solid #087443;
+          border-radius: 16px;
+          overflow: hidden;
+          text-align: center;
+        }
+        .head {
+          background: #075b36;
+          color: white;
+          padding: 18px;
+        }
+        .head h2 { margin: 0; }
+        .head small { letter-spacing: 2px; }
+        .photo {
+          width: 105px;
+          height: 115px;
+          object-fit: cover;
+          margin: 18px auto 8px;
+          border: 3px solid #087443;
+          border-radius: 10px;
+          display: block;
+        }
+        .placeholder {
+          display: grid;
+          place-items: center;
+          background: #e9f7ef;
+          color: #087443;
+          font-weight: bold;
+        }
+        h3 { margin: 8px; color: #075b36; }
+        .role {
+          color: #087443;
+          font-weight: bold;
+          letter-spacing: 2px;
+        }
+        .details {
+          padding: 12px 20px 22px;
+          text-align: left;
+          font-size: 13px;
+          line-height: 2;
+        }
+        .id {
+          background: #e9f7ef;
+          padding: 10px;
+          font-weight: bold;
+          color: #075b36;
+          text-align: center;
+        }
+        .footer {
+          background: #075b36;
+          color: white;
+          padding: 10px;
+          font-size: 11px;
+        }
+        button {
+          background: #087443;
+          color: white;
+          border: 0;
+          padding: 13px 25px;
+          border-radius: 8px;
+          font-weight: bold;
+          margin: 10px;
+        }
+        @media print {
+          body { background: white; padding: 0; }
+          button { display: none; }
+          .card { margin: 0 auto; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <div class="head">
+          <h2>NVCI</h2>
+          <small>NON-POLITICAL VOLUNTEER COMMUNITY INITIATIVE</small>
+        </div>
+        ${photo}
+        <h3>${safe(app.full_name)}</h3>
+        <div class="role">VOLUNTEER</div>
+        <div class="id">${safe(app.member_id)}</div>
+        <div class="details">
+          <b>Guardian:</b> ${safe(app.guardian_name)}<br>
+          <b>District:</b> ${safe(app.district)}<br>
+          <b>Area:</b> ${safe(app.area)}<br>
+          <b>Joining Date:</b> ${safe(date)}
+        </div>
+        <div class="footer">
+          Together for a better community
+        </div>
+      </div>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </body>
+    </html>
+  `);
+
+  cardWindow.document.close();
+}
+
+async function loadApplications() {
+  const target = $("applications");
+  target.innerHTML = "Loading…";
+
+  const { data, error } = await db.from("applications")
+    .select("id,full_name,guardian_name,phone,email,district,interest,area,status,member_id,photo_path,created_at,approved_at,verification_status")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (error) {
+    target.textContent = "Could not load applications.";
+    return;
+  }
+
+  target.innerHTML = "";
+
+  if (!data.length) {
+    target.textContent = "No applications yet.";
+    return;
+  }
+
+  data.forEach(app => {
+    const item = document.createElement("div");
+    item.className = "application";
+
+    const heading = document.createElement("strong");
+    heading.textContent = app.full_name + " — " + app.status.toUpperCase();
+    item.appendChild(heading);
+
+    const details = document.createElement("p");
+    details.textContent = [
+      app.guardian_name, app.phone, app.email,
+      app.district, app.interest, app.area
+    ].filter(Boolean).join(" • ");
+    item.appendChild(details);
+
+    if (app.status === "pending") {
+      const approve = document.createElement("button");
+      approve.className = "btn primary";
+      approve.textContent = "Approve";
+      approve.onclick = () => approveApplication(app.id);
+      item.appendChild(approve);
+
+      const reject = document.createElement("button");
+      reject.className = "btn outline";
+      reject.textContent = "Reject";
+      reject.onclick = () => rejectApplication(app.id);
+      item.appendChild(reject);
+    }
+
+    if (app.status === "approved" && app.member_id) {
+      const id = document.createElement("p");
+      id.className = "status";
+      id.textContent = "Member ID: " + app.member_id;
+      item.appendChild(id);
+
+      const cardBtn = document.createElement("button");
+      cardBtn.className = "btn primary";
+      cardBtn.textContent = "Generate ID Card";
+      cardBtn.onclick = () => generateMemberCard(app);
+      item.appendChild(cardBtn);
+    }
+
+    target.appendChild(item);
+  });
+}
+
       
 const {data,error}=await db.from("applications")
   .select("id,full_name,guardian_name,phone,email,district,interest,area,status,member_id,photo_path,created_at,approved_at,verification_status")
